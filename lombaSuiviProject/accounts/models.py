@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
-# from common.utils import generate_ppid
+from common.utils import generate_ppid
 
 # Create your models here.
 class User(AbstractUser):
@@ -14,7 +14,7 @@ class User(AbstractUser):
 
 class PatientProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='patient_profil')
-    # ppid = models.CharField(max_length=32, unique=True, default=generate_ppid, editable=False)
+    ppid = models.CharField(max_length=32, unique=True, default=generate_ppid, editable=False)
     created_at = models.DateTimeField(auto_new_add=True)
 
 class ClinicianProfile(models.Model):
