@@ -5,8 +5,10 @@ name = "pypi"
 
 [packages]
 django = "*"
+celery = "*"
+djangorestframework = "*"
 markdown = "*"
-django-filtet = "*"
+django-filter = "*"
 
 [dev-packages]
 
