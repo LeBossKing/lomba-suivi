@@ -9,6 +9,7 @@ celery = "*"
 djangorestframework = "*"
 markdown = "*"
 django-filter = "*"
+dj-database-url = "*"
 
 [dev-packages]
 
