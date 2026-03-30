@@ -25,6 +25,6 @@ class ClinicianPatientLink(models.Model):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        constrains = [
+        constraints = [
             models.UniqueConstraint(fields=["clinician", "patient"], name="uniq_clinician_patient_link")
         ]

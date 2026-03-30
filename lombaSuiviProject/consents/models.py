@@ -27,4 +27,4 @@ class ConsentRecord(models.Model):
     accepted_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        created_at = ["-created_at"]
+        ordering = ["-accepted_at"] 

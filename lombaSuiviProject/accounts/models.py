@@ -15,7 +15,7 @@ class User(AbstractUser):
 class PatientProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='patient_profil')
     ppid = models.CharField(max_length=32, unique=True, default=generate_ppid, editable=False)
-    created_at = models.DateTimeField(auto_new_add=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 class ClinicianProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='clinician_profil')
