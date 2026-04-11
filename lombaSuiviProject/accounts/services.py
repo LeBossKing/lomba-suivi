@@ -34,5 +34,5 @@ def register_failed_login(username: str) -> LoginLockout:
 def perform_login(request, user: User):
     login(request, user)
 
-def perform_logout(request, user: User):
+def perform_logout(request):
     logout(request)

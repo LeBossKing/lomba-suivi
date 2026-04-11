@@ -10,15 +10,20 @@ class User(AbstractUser):
         CLINICIAN = 'CLINICIAN'
         ADMIN = 'ADMIN'
     
-    role = models.CharField(max_length=16, choices=Role.choices)
+    role = models.CharField(max_length=16, choices=Role.choices, default=Role.PATIENT)
+
+    def save(self, *args, **kwargs):
+        if self.is_superuser and not self.role:
+            self.role = "ADMIN"
+        super().save(*args, **kwargs)
 
 class PatientProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='patient_profil')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='patient_profile')
     ppid = models.CharField(max_length=32, unique=True, default=generate_ppid, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
 class ClinicianProfile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='clinician_profil')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='clinician_profile')
     created_at = models.DateTimeField(auto_now_add=True)
 
 class LoginLockout(models.Model):

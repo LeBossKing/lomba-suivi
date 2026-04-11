@@ -31,4 +31,4 @@ class AcceptConsentView(APIView):
             consent_text_hash=current.text_hash, 
         ) 
         audit_log(AuditEvent.EventType.CONSENT_ACCEPTED, request=request, target_ppid=request.user.patient_profile.ppid, metadata={"version": current.version})
-        return Response({"version": current.version}, statut=status.HTTP_200_OK)
+        return Response({"version": current.version}, status=status.HTTP_200_OK)

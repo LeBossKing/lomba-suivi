@@ -5,7 +5,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from accounts.models import User
-from accounts.permissions import IsAdminRole, IsClinicianRole
+from accounts.permissions import IsAdminRole, IsClinician
 from audit.models import AuditEvent
 from audit.services import audit_log
 from linking.services import clinician_has_patient

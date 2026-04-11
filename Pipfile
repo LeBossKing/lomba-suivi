@@ -10,6 +10,9 @@ djangorestframework = "*"
 markdown = "*"
 django-filter = "*"
 dj-database-url = "*"
+reportlab = "*"
+djangorestframework-simplejwt = "*"
+django-cors-headers = "*"
 
 [dev-packages]
 

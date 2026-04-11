@@ -19,6 +19,7 @@ class ConsentDocument(models.Model):
             defaults={"text":text, "text_hash":hash_text(text), "is_active":True},
         )
         cls.objects.exclude(id=obj.id).update(is_active=False)
+        return obj
 
 class ConsentRecord(models.Model):
     patient = models.ForeignKey("accounts.PatientProfile", on_delete=models.CASCADE, related_name="consents")

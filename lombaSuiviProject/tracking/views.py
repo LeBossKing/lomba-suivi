@@ -34,7 +34,7 @@ class PatientODICreateView(APIView):
             return Response({"detail": "Must accept current consent first."}, status=status.HTTP_403_FORBIDDEN)
         serializer = ODIAssessmentSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        score = calculate_odi_score(serializer.validated_score["answers"])
+        score = calculate_odi_score(serializer.validated_data["answers"])
         assessment = ODIAssessment.objects.create(patient=request.user.patient_profile, answers=serializer.validated_data["answers"], total_score=score)
         audit_log(AuditEvent.EventType.ODI_RECORDED, request=request, target_ppid=request.user.patient_profile.ppid, metadata={"score": str(score)})
         return Response({"id": assessment.id, "total_score": score, "recorded_at": assessment.recorded_at}, status=status.HTTP_201_CREATED)
@@ -46,7 +46,7 @@ class PatientAdherenceCreateView(APIView):
         if not patient_has_current_consent(request.user.patient_profile):
             return Response({"detail": "Must accept current consent first."}, status=status.HTTP_403_FORBIDDEN)
         serializer = AdherenceSerializer(data=request.data)
-        serializer.is_valid(rasie_exception=True)
+        serializer.is_valid(raise_exception=True)
         event = AdherenceEvent.objects.create(patient=request.user.patient_profile, session_date=serializer.validated_data["session_date"])
         audit_log(AuditEvent.EventType.ADHERENCE_RECORDED, request=request, target_ppid=request.user.patient_profile.ppid)
         return Response({"id": event.id, "recorded_at": event.recorded_at}, status=status.HTTP_201_CREATED)

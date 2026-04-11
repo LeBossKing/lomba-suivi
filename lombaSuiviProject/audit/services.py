@@ -7,7 +7,7 @@ def client_ip(request):
         return forwarded.split(",")[0].strip()
     return request.META.get("REMOTE_ADDR")
 
-def audit_log(event_type: str, request:None, actor:None, target_user=None, target_ppid="", status="SUCCEEDED", metadata: dict[str, Any] | None = None):
+def audit_log(event_type: str, request=None, actor=None, target_user=None, target_ppid="", status="SUCCEEDED", metadata: dict[str, Any] | None = None):
     if actor is None and request is not None and getattr(request, "user", None) and request.user.is_authenticated:
         actor = request.user
     AuditEvent.objects.create(

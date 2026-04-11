@@ -1,7 +1,6 @@
 from django.db import models
 from django.conf import settings
 
-# Create your models here.
 class AuditEvent(models.Model):
     class EventType(models.TextChoices):
         LOGIN_SUCCEEDED = "LOGIN_SUCCEEDED"
@@ -42,6 +41,18 @@ class AuditEvent(models.Model):
         on_delete=models.SET_NULL,
         related_name="audit_target_events",
     )
+    
+    # Add these three missing fields:
+    target_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="audit_events_received",
+    )
+    event_type = models.CharField(max_length=64, choices=EventType.choices)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.SUCCEEDED)
+    
     target_ppid = models.CharField(max_length=32, blank=True)
     ip_address = models.GenericIPAddressField(null=True, blank=True)
     user_agent = models.CharField(max_length=512, blank=True)

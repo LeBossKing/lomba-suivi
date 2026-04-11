@@ -17,7 +17,7 @@ User = get_user_model()
 
 class SignupView(APIView):
     permission_classes = [permissions.AllowAny]
-    throttle_classes = [throttle_classes]
+    throttle_classes = [ScopedRateThrottle]
     throttle_scope = "signup"
 
     def post(self, request):
@@ -29,7 +29,7 @@ class SignupView(APIView):
         perform_login(request, user)
         get_token(request)
         audit_log(AuditEvent.EventType.ACCOUNT_CREATED, request=request, actor=user, target_user=user, target_ppid=user.patient_profile.ppid)
-        return Response({"ppid": user.patient_profil.ppid, "role": user.role}, status=status.HTTP_201_CREATED)
+        return Response({"ppid": user.patient_profile.ppid, "role": user.role}, status=status.HTTP_201_CREATED)
 
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
@@ -53,7 +53,7 @@ class LoginView(APIView):
         clear_lockout(username)
         perform_login(request, user)
         get_token(request)
-        target_ppid = user.patient_profile.ppid if user.role == User.Role.Patient and hasattr(user, "patient_profile") else ""
+        target_ppid = user.patient_profile.ppid if user.role == User.Role.PATIENT and hasattr(user, "patient_profile") else ""
         audit_log(AuditEvent.EventType.LOGIN_SUCCEEDED, request=request, actor=user, target_user=user, target_ppid=target_ppid)
         return Response({"role": user.role}, status=status.HTTP_200_OK)
 
